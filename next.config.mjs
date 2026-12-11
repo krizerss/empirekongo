@@ -23,11 +23,11 @@ const nextConfig = {
   webpack(
     config,
     {
-      dev
+      dev: dev
     }
   ) {
     config.module.rules.push({
-          test: /\\.(jsx|tsx)$/,
+          test: /\.(jsx|tsx)$/,
           exclude: [/node_modules/],
           use: [{ loader: '@dhiwise/component-tagger/nextLoader' }],
         });
@@ -39,7 +39,7 @@ const nextConfig = {
         .filter(Boolean);
       config.watchOptions = {
         ignored: ignoredPaths.length
-          ? ignoredPaths.map((p) => `**/${p.replace(/^\\/+|\\/+$/g, '')}/**`)
+          ? ignoredPaths.map((p) => \`**/\${p.replace(/^\/+|\/+$/g, '')}/**\`)
           : undefined,
       };
     }
