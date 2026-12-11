@@ -39,7 +39,7 @@ const nextConfig = {
         .filter(Boolean);
       config.watchOptions = {
         ignored: ignoredPaths.length
-          ? ignoredPaths.map((p) => \`**/\${p.replace(/^\/+|\/+$/g, '')}/**\`)
+          ? ignoredPaths.map((p) => `**/${p.replace(/^\/+|\/+$/g, '')}/**`)
           : undefined,
       };
     }
