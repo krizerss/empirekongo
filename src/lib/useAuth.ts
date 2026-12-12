@@ -105,14 +105,19 @@ export function useAuth() {
       subscribeNotifications(authUser.id);
     };
 
-    supabase.auth.getUser().then(async ({ data, error }) => {
-      if (!mounted) return;
-      if (error) { setLoading(false); updateNotificationBadges(0); return; }
-      if (data.user) await applyUser(data.user);
-      else { setLoading(false); updateNotificationBadges(0); }
-    }).catch(() => mounted && setLoading(false));
+    void (async () => {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+        if (!mounted) return;
+        if (error) { setLoading(false); updateNotificationBadges(0); return; }
+        if (data.user) await applyUser(data.user);
+        else { setLoading(false); updateNotificationBadges(0); }
+      } catch {
+        if (mounted) setLoading(false);
+      }
+    })();
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((_event: import('@supabase/supabase-js').AuthChangeEvent, session: import('@supabase/supabase-js').Session | null) => {
       if (!mounted) return;
       if (session?.user) void applyUser(session.user);
       else {
