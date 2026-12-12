@@ -110,8 +110,8 @@ export default function CommandesPage() {
         list.push(item);
         itemsByOrder.set(item.order_id, list);
       });
-      const profiles = new Map((profilesResult.data || []).map((p: any) => [p.id, p]));
-      const products = new Map((productsResult.data || []).map((p: any) => [p.id, p]));
+      const profiles = new Map<string, any>((profilesResult.data || []).map((p: any): [string, any] => [p.id, p]));
+      const products = new Map<string, any>((productsResult.data || []).map((p: any): [string, any] => [p.id, p]));
 
       const mapped: Order[] = rows.map((row: any) => {
         const item = (itemsByOrder.get(row.id) || [])[0];
