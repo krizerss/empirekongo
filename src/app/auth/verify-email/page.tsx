@@ -28,10 +28,15 @@ export default function VerifyEmailPage() {
   useEffect(() => {
     let active = true;
     const supabase = createClient();
-    supabase.auth.getUser().then(({ data, error }) => {
-      if (!active || error || !data.user) return;
-      if (data.user.email_confirmed_at) setStatus('success');
-    });
+    void (async () => {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+        if (!active || error || !data.user) return;
+        if (data.user.email_confirmed_at) setStatus('success');
+      } catch {
+        // La page reste utilisable même si la vérification de session échoue.
+      }
+    })();
     return () => { active = false; };
   }, []);
 
