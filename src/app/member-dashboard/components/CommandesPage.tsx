@@ -110,8 +110,12 @@ export default function CommandesPage() {
         list.push(item);
         itemsByOrder.set(item.order_id, list);
       });
-      const profiles = new Map((profilesResult.data || []).map((p: any) => [p.id, p]));
-      const products = new Map((productsResult.data || []).map((p: any) => [p.id, p]));
+      const profiles = new Map<string, { full_name?: string | null; email?: string | null; phone?: string | null; account_type?: string | null }>(
+        (profilesResult.data || []).map((p: any) => [p.id, p] as [string, { full_name?: string | null; email?: string | null; phone?: string | null; account_type?: string | null }])
+      );
+      const products = new Map<string, { name?: string | null; category?: string | null; image_url?: string | null }>(
+        (productsResult.data || []).map((p: any) => [p.id, p] as [string, { name?: string | null; category?: string | null; image_url?: string | null }])
+      );
 
       const mapped: Order[] = rows.map((row: any) => {
         const item = (itemsByOrder.get(row.id) || [])[0];
