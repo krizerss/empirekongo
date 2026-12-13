@@ -15,12 +15,12 @@ export default function FavoriteButton({ productId, className = '' }: { productI
   useEffect(() => {
     if (!isLoggedIn) return;
     let active = true;
-    supabase.auth.getUser().then(({ data }) => {
+    void (async () => {
+      const { data } = await supabase.auth.getUser();
       if (!active || !data.user) return;
-      supabase.from('favorites').select('id').eq('product_id', productId).eq('user_id', data.user.id).maybeSingle().then(({ data: row }) => {
-        if (active) setFavorite(Boolean(row));
-      });
-    });
+      const { data: row } = await supabase.from('favorites').select('id').eq('product_id', productId).eq('user_id', data.user.id).maybeSingle();
+      if (active) setFavorite(Boolean(row));
+    })();
     return () => { active = false; };
   }, [isLoggedIn, productId, supabase]);
 
