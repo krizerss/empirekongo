@@ -28,10 +28,11 @@ function VerifyEmailContent() {
   useEffect(() => {
     let active = true;
     const supabase = createClient();
-    supabase.auth.getUser().then(({ data, error }) => {
+    void (async () => {
+      const { data, error } = await supabase.auth.getUser();
       if (!active || error || !data.user) return;
       if (data.user.email_confirmed_at) setStatus('success');
-    });
+    })();
     return () => { active = false; };
   }, []);
 
