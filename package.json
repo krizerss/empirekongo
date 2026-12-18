@@ -2,6 +2,9 @@
   "name": "empirekongo",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "rocketCritical": {
     "dependencies": ["next", "react", "react-dom", "@dhiwise/component-tagger", "@tailwindcss/typography", "recharts"],
     "devDependencies": ["typescript", "@types/node", "@types/react", "@types/react-dom", "@typescript-eslint/eslint-plugin", "@typescript-eslint/parser", "eslint-config-next", "tailwindcss", "autoprefixer", "postcss", "eslint", "prettier", "@netlify/plugin-nextjs"],
@@ -11,7 +14,7 @@
   "scripts": {
     "dev": "next dev -p 4028",
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next build",
-    "start": "next dev -p 4028",
+    "start": "next start -p 4028",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,md,json}\"",
