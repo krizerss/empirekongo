@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import type { User } from '@supabase/supabase-js';
+import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/client';
 
 export type UserRole = 'visiteur' | 'client' | 'vendeur' | 'entreprise' | 'fournisseur' | 'affilie' | 'admin';
@@ -105,14 +105,19 @@ export function useAuth() {
       subscribeNotifications(authUser.id);
     };
 
-    supabase.auth.getUser().then(async ({ data, error }) => {
-      if (!mounted) return;
-      if (error) { setLoading(false); updateNotificationBadges(0); return; }
-      if (data.user) await applyUser(data.user);
-      else { setLoading(false); updateNotificationBadges(0); }
-    }).catch(() => mounted && setLoading(false));
+    void (async () => {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+        if (!mounted) return;
+        if (error) { setLoading(false); updateNotificationBadges(0); return; }
+        if (data.user) await applyUser(data.user);
+        else { setLoading(false); updateNotificationBadges(0); }
+      } catch {
+        if (mounted) setLoading(false);
+      }
+    })();
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
       if (!mounted) return;
       if (session?.user) void applyUser(session.user);
       else {

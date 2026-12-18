@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { EnvelopeIcon, ArrowLeftIcon, CheckCircleIcon, ExclamationTriangleIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
@@ -7,7 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 
 const RESEND_COOLDOWN = 60;
 
-export default function VerifyEmailPage() {
+function VerifyEmailContent() {
   const searchParams = useSearchParams();
   const email = searchParams.get('email') || '';
   const [countdown, setCountdown] = useState(RESEND_COOLDOWN);
@@ -28,10 +28,11 @@ export default function VerifyEmailPage() {
   useEffect(() => {
     let active = true;
     const supabase = createClient();
-    supabase.auth.getUser().then(({ data, error }) => {
+    void (async () => {
+      const { data, error } = await supabase.auth.getUser();
       if (!active || error || !data.user) return;
       if (data.user.email_confirmed_at) setStatus('success');
-    });
+    })();
     return () => { active = false; };
   }, []);
 
@@ -134,5 +135,14 @@ export default function VerifyEmailPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+
+export default function VerifyEmailPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <VerifyEmailContent />
+    </Suspense>
   );
 }

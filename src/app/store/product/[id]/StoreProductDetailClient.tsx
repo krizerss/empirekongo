@@ -141,7 +141,7 @@ export default function StoreProductDetailClient({ product }: { product: StorePr
 
           {product.similarProducts.length>0&&<div><h2 className="text-lg font-extrabold text-foreground mb-4">Produits similaires</h2><div className="grid grid-cols-2 sm:grid-cols-4 gap-4">{product.similarProducts.map((p)=><Link key={p.id} href={`/store/product/${p.id}`} className="product-card group flex flex-col overflow-hidden"><div className="relative h-36"><AppImage src={p.image} alt={p.alt} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="25vw"/></div><div className="p-3"><p className="text-[10px] text-muted-foreground mb-0.5">{p.vendorName}</p><h3 className="text-xs font-bold text-foreground line-clamp-2 mb-1">{p.name}</h3><div className="flex items-center gap-1"><StarSolid className="w-3 h-3 text-primary"/><span className="text-[10px] text-muted-foreground">{p.rating.toFixed(1)}</span></div><p className="text-sm font-extrabold text-primary mt-1">{p.price} <span className="text-[10px] font-normal text-muted-foreground">{p.unit}</span></p></div></Link>)}</div></div>}
         </div>
-      </main><Footer/><AuthGuardModal open={showAuthGuard} onClose={()=>setShowAuthGuard(false)}/>
+      </main><Footer/><AuthGuardModal action="order" onClose={()=>setShowAuthGuard(false)}/>
     </div>
   );
 }
